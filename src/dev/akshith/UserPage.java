@@ -386,7 +386,7 @@ public class UserPage extends javax.swing.JFrame {
         int availableRooms = 0;
         Room room = new Room();
         // Query to check room bookingStatusMessage
-        String query = "SELECT * FROM Rooms WHERE type = ? AND AVAILABLE_ROOMS > ?";
+        String query = "SELECT * FROM Rooms WHERE type = ? AND AVAILABLE_ROOMS >= ?";
         try (Connection connection = DatabaseConnection.connect(); PreparedStatement stmt = connection.prepareStatement(query)) {
             stmt.setString(1, roomType);
             stmt.setInt(2, numRooms);
@@ -415,7 +415,7 @@ public class UserPage extends javax.swing.JFrame {
         int requestedNumberOfRooms = Integer.parseInt(jTxtNumberOfRooms.getText()); // Get the entered number of Rooms
 
         // Query to check room bookingStatusMessage
-        String query = "SELECT * FROM Rooms WHERE type = ? AND AVAILABLE_ROOMS > ?";
+        String query = "SELECT * FROM Rooms WHERE type = ? AND AVAILABLE_ROOMS >= ?";
         try (Connection connection = DatabaseConnection.connect()) {
             PreparedStatement stmt = connection.prepareStatement(query);
             stmt.setString(1, roomType);
